@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { EventView, Lang, RouteResult, TerminalId } from '@lcn/shared';
-import { fetchEvents, fetchRoute } from '../api.ts';
+import type { EventView, Lang, RouteResult, SearchResult, TerminalId } from '@lcn/shared';
+import { fetchEvents, fetchRoute, searchEvents } from '../api.ts';
 
 export type LoadStatus = 'loading' | 'ready' | 'error';
 
@@ -56,4 +56,36 @@ export function useRoute(terminal: TerminalId, eventId: number | null): RouteSta
   if (eventId === null) return { status: 'idle' };
   if (response?.terminal !== terminal || response.eventId !== eventId) return { status: 'loading' };
   return response.route ? { status: 'ready', route: response.route } : { status: 'error' };
+}
+
+export type SearchState =
+  | { status: 'idle' }
+  | { status: 'loading' }
+  | { status: 'ready'; result: SearchResult }
+  | { status: 'error' };
+
+/** Відповідь сервера разом із запитом, якому вона належить */
+interface SearchResponse {
+  query: string;
+  result?: SearchResult;
+}
+
+/** Пошук подій звичайною мовою; query = null — пошук вимкнено, показуються всі події */
+export function useSearch(query: string | null): SearchState {
+  const [response, setResponse] = useState<SearchResponse | null>(null);
+
+  useEffect(() => {
+    if (query === null) return;
+    const ctrl = new AbortController();
+    searchEvents(query, ctrl.signal)
+      .then((result) => setResponse({ query, result }))
+      .catch(() => {
+        if (!ctrl.signal.aborted) setResponse({ query });
+      });
+    return () => ctrl.abort();
+  }, [query]);
+
+  if (query === null) return { status: 'idle' };
+  if (response?.query !== query) return { status: 'loading' };
+  return response.result ? { status: 'ready', result: response.result } : { status: 'error' };
 }

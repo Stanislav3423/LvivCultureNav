@@ -23,6 +23,7 @@ function api(routeReply: { status?: number; body?: unknown } = { body: route }) 
     if (url.startsWith('/api/events?lang=en')) return { body: [operaView('en'), fairView('en')] };
     if (url.startsWith('/api/events')) return { body: [operaView('uk'), fairView('uk')] };
     if (url.startsWith('/api/route')) return routeReply;
+    if (url.startsWith('/api/search')) return { body: { mode: 'ai', ids: [2] } };
     return { status: 404 };
   });
 }
@@ -71,6 +72,27 @@ describe('<TerminalPage> (REQ-2.1–2.4)', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Сховати маршрут' }));
     expect(screen.getByTestId('map').dataset.route).toBe('none');
+  });
+
+  it('шукає події звичайною мовою: лишає на мапі й у списку лише знайдені і скидає пошук', async () => {
+    const fetch = api();
+    render(<TerminalPage />);
+    await list().findByText('«Наталка Полтавка»');
+
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Що вас цікавить?' }), 'ярмарок на вихідних');
+    await userEvent.click(screen.getByRole('button', { name: 'Знайти' }));
+
+    expect(await screen.findByText('Підібрано ШІ: 1 подія')).toBeTruthy();
+    expect(list().queryByText('«Наталка Полтавка»')).toBeNull();
+    expect(list().getByText('Ярмарок на Ринку')).toBeTruthy();
+    expect(screen.getByTestId('map').dataset.markers).toBe('1');
+    expect(fetch.mock.calls.map(([url]) => url)).toContain(
+      `/api/search?q=${encodeURIComponent('ярмарок на вихідних')}`,
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Показати всі' }));
+    expect(list().getByText('«Наталка Полтавка»')).toBeTruthy();
+    expect(screen.getByTestId('map').dataset.markers).toBe('2');
   });
 
   it('повідомляє про помилки завантаження подій і маршруту', async () => {

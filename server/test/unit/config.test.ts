@@ -49,4 +49,12 @@ describe('конфігурація і ключі доступу (US-07, US-08)',
     expect(findPartnerId(keys, 'k2')).toBe('museum');
     expect(findPartnerId(keys, 'k3')).toBeUndefined();
   });
+
+  it('вмикає пошук з ШІ лише з непорожнім ANTHROPIC_API_KEY', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    expect(loadConfig({ ADMIN_KEY: 'a' }).anthropicApiKey).toBeUndefined();
+    expect(loadConfig({ ADMIN_KEY: 'a', ANTHROPIC_API_KEY: '' }).anthropicApiKey).toBeUndefined();
+    expect(loadConfig({ ADMIN_KEY: 'a', ANTHROPIC_API_KEY: 'sk-test' }).anthropicApiKey).toBe('sk-test');
+    vi.restoreAllMocks();
+  });
 });

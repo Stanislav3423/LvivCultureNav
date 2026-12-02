@@ -1,4 +1,12 @@
-import type { EventFull, EventInput, EventView, Lang, RouteResult, TerminalId } from '@lcn/shared';
+import type {
+  EventFull,
+  EventInput,
+  EventView,
+  Lang,
+  RouteResult,
+  SearchResult,
+  TerminalId,
+} from '@lcn/shared';
 
 export class ApiError extends Error {
   constructor(
@@ -28,6 +36,11 @@ export function fetchRoute(
   signal?: AbortSignal,
 ): Promise<RouteResult> {
   return request(`/api/route?terminal=${terminal}&eventId=${eventId}`, { signal });
+}
+
+/** Пошук подій звичайною мовою (ШІ на сервері або пошук за словами) */
+export function searchEvents(query: string, signal?: AbortSignal): Promise<SearchResult> {
+  return request(`/api/search?q=${encodeURIComponent(query)}`, { signal });
 }
 
 /** Виклики адмін-API: ключ передається в заголовку X-Admin-Key */

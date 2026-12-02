@@ -2,6 +2,7 @@ import type { EventInput, RouteResult } from '@lcn/shared';
 import { openDb } from '../../src/repo/db.ts';
 import { createEventsRepo } from '../../src/repo/eventsRepo.ts';
 import { createApp } from '../../src/api/app.ts';
+import type { EventSearch } from '../../src/services/eventSearch.ts';
 import type { RoutingService } from '../../src/services/routing.ts';
 
 export const ADMIN_KEY = 'test-admin-key';
@@ -55,9 +56,9 @@ export const fakeRouting: RoutingService = {
 };
 
 /** Застосунок на справжній SQLite у пам'яті */
-export function makeTestApp(routing: RoutingService = fakeRouting) {
+export function makeTestApp(routing: RoutingService = fakeRouting, search?: EventSearch) {
   const db = openDb(':memory:');
   const repo = createEventsRepo(db);
-  const app = createApp({ repo, routing, adminKey: ADMIN_KEY, partnerKeys: PARTNER_KEYS });
+  const app = createApp({ repo, routing, search, adminKey: ADMIN_KEY, partnerKeys: PARTNER_KEYS });
   return { app, repo, db };
 }

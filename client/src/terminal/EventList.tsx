@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { EventView, Lang } from '@lcn/shared';
 import { eventsCount, formatDateTime, t } from '../i18n.ts';
 import type { LoadStatus } from './hooks.ts';
@@ -8,11 +9,14 @@ interface Props {
   selectedId: number | null;
   status: LoadStatus;
   onSelect(id: number): void;
+  /** панель над списком (пошук) */
+  children?: ReactNode;
 }
 
-export function EventList({ events, lang, selectedId, status, onSelect }: Props) {
+export function EventList({ events, lang, selectedId, status, onSelect, children }: Props) {
   return (
     <section className="list" aria-labelledby="events-heading">
+      {children}
       <div className="list-head">
         <h2 id="events-heading">{t(lang, 'events')}</h2>
         {status === 'ready' && <span>{eventsCount(events.length, lang)}</span>}

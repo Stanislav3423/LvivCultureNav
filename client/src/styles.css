@@ -171,6 +171,111 @@ button {
   font-size: 16px;
 }
 
+/* ---------- пошук звичайною мовою (ШІ) ---------- */
+.search {
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.search-form {
+  display: flex;
+  gap: 8px;
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 0 14px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--ground);
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.search-form input:focus {
+  border-color: var(--blue);
+  background: var(--card);
+}
+
+.search-form button {
+  height: 52px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.search-form button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.search-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.search-examples button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.search-examples button:hover {
+  border-color: var(--blue);
+  color: var(--blue-ink);
+}
+
+.search-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.search-status.error {
+  color: var(--danger);
+}
+
+.search-mode.ai {
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: var(--blue-soft);
+  color: var(--blue-ink);
+  font-weight: 600;
+}
+
+.search-mode.ai::before {
+  content: '✨ ';
+}
+
+.search-clear {
+  flex: none;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .cards {
   display: flex;
   flex-direction: column;

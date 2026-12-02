@@ -122,6 +122,18 @@ export interface ImportResult {
   rejected: ImportRejection[];
 }
 
+/** Як знайдено події: ШІ (Claude) або запасний пошук за словами */
+export type SearchMode = 'ai' | 'keywords';
+
+/** Відповідь GET /api/search: id знайдених подій */
+export interface SearchResult {
+  mode: SearchMode;
+  ids: number[];
+}
+
+/** Найдовший запит туриста для пошуку */
+export const SEARCH_MAX_LENGTH = 200;
+
 export interface ApiError {
   error: string;
   details?: string[];

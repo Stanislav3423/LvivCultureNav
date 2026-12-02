@@ -11,6 +11,8 @@ export interface Config {
   partnerKeys: Record<string, string>;
   osrmUrl: string;
   osrmUserAgent: string;
+  /** ключ Claude API; без нього пошук на терміналі працює лише за словами */
+  anthropicApiKey: string | undefined;
   clientDist: string;
 }
 
@@ -39,5 +41,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     osrmUrl: env.OSRM_URL ?? 'https://routing.openstreetmap.de/routed-foot',
     osrmUserAgent: env.OSRM_USER_AGENT ?? 'LvivCultureNav/0.1 (university lab project)',
     clientDist: path.join(ROOT_DIR, 'client/dist'),
+    anthropicApiKey: env.ANTHROPIC_API_KEY || undefined,
   };
 }

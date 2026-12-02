@@ -5,8 +5,9 @@ import { EventDetails } from './EventDetails.tsx';
 import { EventList } from './EventList.tsx';
 import { EventMap } from './EventMap.tsx';
 import { Header } from './Header.tsx';
-import { useEvents, useRoute } from './hooks.ts';
+import { useEvents, useRoute, useSearch } from './hooks.ts';
 import { RoutePanel } from './RoutePanel.tsx';
+import { SearchBar } from './SearchBar.tsx';
 
 /** Термінал визначається параметром ?terminal=station|center у адресі кіоску */
 function terminalFromUrl(): TerminalId {
@@ -19,10 +20,15 @@ export function TerminalPage() {
   const [terminal, setTerminal] = useState<TerminalId>(terminalFromUrl);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [routeOn, setRouteOn] = useState(false);
+  const [query, setQuery] = useState<string | null>(null);
 
-  const { events, status } = useEvents(lang);
+  const { events: allEvents, status } = useEvents(lang);
+  const search = useSearch(query);
+  // після пошуку на мапі й у списку лишаються тільки знайдені події
+  const events =
+    search.status === 'ready' ? allEvents.filter((e) => search.result.ids.includes(e.id)) : allEvents;
   const route = useRoute(terminal, routeOn ? selectedId : null);
-  const selected = events.find((e) => e.id === selectedId) ?? null;
+  const selected = allEvents.find((e) => e.id === selectedId) ?? null;
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -43,7 +49,15 @@ export function TerminalPage() {
           selectedId={selectedId}
           status={status}
           onSelect={setSelectedId}
-        />
+        >
+          <SearchBar
+            lang={lang}
+            state={search}
+            found={events.length}
+            onSearch={setQuery}
+            onClear={() => setQuery(null)}
+          />
+        </EventList>
         <EventMap
           events={events}
           selectedId={selectedId}

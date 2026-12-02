@@ -26,6 +26,15 @@ const uk = {
   fallbackLang: 'Переклад цією мовою відсутній — показано',
   loadError: 'Не вдалося завантажити події. Перевірте з’єднання.',
   noEvents: 'Найближчим часом подій немає',
+  searchLabel: 'Що вас цікавить?',
+  searchPlaceholder: 'Напр. «джаз сьогодні ввечері»',
+  find: 'Знайти',
+  searching: 'Шукаємо…',
+  foundByAi: 'Підібрано ШІ',
+  foundByWords: 'Пошук за словами',
+  nothingFound: 'Нічого не знайдено, спробуйте інші слова',
+  searchError: 'Пошук зараз недоступний. Спробуйте ще раз.',
+  showAll: 'Показати всі',
 };
 
 type Dictionary = typeof uk;
@@ -55,6 +64,15 @@ const en: Dictionary = {
   fallbackLang: 'No translation in this language — shown in',
   loadError: 'Could not load events. Check the connection.',
   noEvents: 'No upcoming events',
+  searchLabel: 'What are you looking for?',
+  searchPlaceholder: 'E.g. “jazz tonight”',
+  find: 'Search',
+  searching: 'Searching…',
+  foundByAi: 'Picked by AI',
+  foundByWords: 'Keyword search',
+  nothingFound: 'Nothing found, try other words',
+  searchError: 'Search is unavailable right now. Please try again.',
+  showAll: 'Show all',
 };
 
 const pl: Dictionary = {
@@ -82,9 +100,25 @@ const pl: Dictionary = {
   fallbackLang: 'Brak tłumaczenia w tym języku — pokazano w',
   loadError: 'Nie udało się wczytać wydarzeń. Sprawdź połączenie.',
   noEvents: 'Brak nadchodzących wydarzeń',
+  searchLabel: 'Czego szukasz?',
+  searchPlaceholder: 'Np. „jazz dziś wieczorem”',
+  find: 'Szukaj',
+  searching: 'Szukamy…',
+  foundByAi: 'Dobrane przez AI',
+  foundByWords: 'Wyszukiwanie po słowach',
+  nothingFound: 'Nic nie znaleziono, spróbuj innych słów',
+  searchError: 'Wyszukiwanie jest teraz niedostępne. Spróbuj ponownie.',
+  showAll: 'Pokaż wszystkie',
 };
 
 export const DICTIONARY: Record<Lang, Dictionary> = { uk, en, pl };
+
+/** Готові запити-приклади: на сенсорному кіоску їх зручно натиснути замість набору тексту */
+export const SEARCH_EXAMPLES: Record<Lang, string[]> = {
+  uk: ['Для дітей', 'Музика сьогодні ввечері', 'Щось на вихідні'],
+  en: ['For kids', 'Music tonight', 'Something for the weekend'],
+  pl: ['Dla dzieci', 'Muzyka dziś wieczorem', 'Coś na weekend'],
+};
 
 export type TextKey = Exclude<keyof Dictionary, 'locale'>;
 
